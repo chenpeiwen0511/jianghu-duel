@@ -1,0 +1,19 @@
+# Local wallet and private key material
+wallet-*.json
+*keypair*.json
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Competition bundle
+transcripts.tar.gz
+
+# Temporary screenshot originals
+tools/**/screenshots-original/
+tools/**/screenshots-raw/
+tools/**/tmp-screenshots/
+tools/**/*-original.*
+tools/**/*_original.*
+tools/**/*-raw.*
+tools/**/*_raw.*

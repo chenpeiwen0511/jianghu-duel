@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17231f">
+  <title>江湖对决：气机连招 · Jianghu Duel: Qi Combo</title>
+  <link rel="stylesheet" href="./src/game.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#" aria-label="江湖对决首页">江湖<span>·</span>对决</a>
+      <div class="masthead-note">气机连招 <small>QI COMBO</small></div>
+      <div class="masthead-actions">
+        <small id="save-warning" class="save-warning hidden"></small>
+        <button class="quiet-button" id="rules-button" type="button">行走须知 <small>FIELD NOTES</small></button>
+        <button class="quiet-button hidden" id="surrender-button" type="button">认输</button>
+        <button class="quiet-button hidden" id="menu-button" type="button">回主菜单</button>
+      </div>
+    </header>
+
+    <section class="title-screen" id="title-screen" aria-labelledby="game-title">
+      <div class="title-landscape" aria-hidden="true">
+        <span class="sun-disc"></span>
+        <span class="ridge ridge-back"></span>
+        <span class="ridge ridge-front"></span>
+        <span class="pine pine-one">松</span>
+        <span class="pine pine-two">竹</span>
+      </div>
+      <div class="title-copy">
+        <p class="title-kicker">一念起，百招生 <span>ONE BREATH. A HUNDRED MOVES.</span></p>
+        <h1 id="game-title">江湖对决</h1>
+        <p class="title-subtitle">气机连招 <span>JIANGHU DUEL: QI COMBO</span></p>
+        <p class="title-description">以门派相承，以三势应敌。落子成招，回身仍是江湖。</p>
+        <div class="mode-picker" role="group" aria-label="选择对局模式">
+          <button type="button" class="mode-choice selected" data-mode="quick" aria-pressed="true"><span>快速对局</span><small>QUICK DUEL</small></button>
+          <button type="button" class="mode-choice" data-mode="tutorial" aria-pressed="false"><span>教学关</span><small>LESSON</small></button>
+          <button type="button" class="mode-choice" data-mode="campaign" aria-pressed="false"><span>闯关</span><small>FIVE RIVALS</small></button>
+        </div>
+        <section class="setup-options" aria-label="对局设置">
+          <p class="setup-label">选择预组牌组 · CHOOSE A PREBUILT DECK</p>
+          <div class="deck-picker" id="deck-picker" role="group" aria-label="选择预组牌组"></div>
+          <div class="difficulty-picker" id="difficulty-picker" role="group" aria-label="选择 AI 难度">
+            <button type="button" class="difficulty-choice" data-difficulty="simple" aria-pressed="false"><span>简单</span><small>EASY</small></button>
+            <button type="button" class="difficulty-choice selected" data-difficulty="normal" aria-pressed="true"><span>普通</span><small>NORMAL</small></button>
+            <button type="button" class="difficulty-choice" data-difficulty="master" aria-pressed="false"><span>宗师</span><small>MASTER</small></button>
+          </div>
+          <p class="setup-progress" id="setup-progress" aria-live="polite"></p>
+        </section>
+        <button id="start-button" class="primary-button" type="button">
+          <span>踏入江湖</span><small>BEGIN YOUR DUEL</small>
+        </button>
+      </div>
+      <div class="title-footer"><span>一副牌，二十四式</span><span>THE RIVERS AND LAKES AWAIT</span></div>
+    </section>
+
+    <section class="battle-screen hidden" id="battle-screen" aria-label="对局">
+      <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+      <div class="battle-topline">
+        <div class="turn-stamp"><span class="stamp-dot"></span><span id="turn-label">你的回合</span><small id="turn-count">第 1 回合 · TURN 1</small></div>
+        <div class="combo-track" id="combo-track" aria-live="polite">
+          <span class="combo-caption">气机 <small>QI CHAIN</small></span>
+          <span id="combo-value" class="combo-value">尚未起势</span>
+          <span id="stance-pips" class="stance-pips" aria-label="三势进度"></span>
+          <button class="faction-ultimate" id="faction-ultimate-button" type="button" disabled title="同门连招三式后解锁">
+            <span>门派绝学</span><small id="ultimate-uses">0 / 2</small>
+          </button>
+        </div>
+        <div class="enemy-counts">
+          <div class="deck-note"><span id="enemy-deck-count">24</span><small>敌方牌库 · ENEMY DECK</small></div>
+          <div class="deck-note enemy-hand-note"><span id="enemy-hand-count">4</span><span id="enemy-hand-backs" class="enemy-hand-backs" aria-hidden="true"></span><small>敌方手牌 · ENEMY HAND</small></div>
+        </div>
+      </div>
+
+      <div class="duel-layout">
+        <aside class="log-rail" aria-label="戰局紀錄">
+          <div class="rail-heading"><h2>战局纪</h2><small>FIELD LOG</small></div>
+          <ol id="battle-log" class="battle-log" aria-live="polite"></ol>
+          <div class="log-foot">每一式，都有回响。<small>EVERY MOVE LEAVES A TRACE.</small></div>
+        </aside>
+
+        <div class="arena">
+          <section class="duelist opponent" aria-label="对手">
+            <div class="hero-portrait enemy-portrait"><span>客</span></div>
+            <div class="duelist-info">
+              <div class="duelist-name"><span id="enemy-name">无名客</span> <small id="enemy-english">THE STRANGER</small></div>
+              <div class="health-line"><span class="heart-mark">♥</span><strong id="enemy-health">30</strong><small>气血 · VITALITY</small><span class="health-meter"><i id="enemy-health-bar"></i></span></div>
+              <span class="hero-status hidden" id="enemy-poison" title="中毒 / Poison"></span>
+              <div class="mana-line"><span id="enemy-mana" class="mana-dots"></span><small id="enemy-mana-label">内力 1 / 1</small></div>
+              <div class="weapon-note hidden" id="enemy-weapon"></div>
+            </div>
+            <div class="hero-action"><button class="target-button" data-hero-target="enemy" type="button">以此为敌 <small>ATTACK</small></button></div>
+          </section>
+
+          <div class="enemy-field field" id="enemy-field" aria-label="对手侠客"></div>
+          <div class="field-divider"><span>风过中庭</span><i></i><small>THE OPEN COURT</small><i></i><span>云影交锋</span></div>
+          <div class="player-field field" id="player-field" aria-label="你的侠客"></div>
+
+          <section class="duelist player" aria-label="你">
+            <div class="hero-portrait player-portrait"><span>侠</span></div>
+            <div class="duelist-info">
+              <div class="duelist-name">执剑人 <small>THE WAYFARER</small></div>
+              <div class="health-line"><span class="heart-mark">♥</span><strong id="player-health">30</strong><small>气血 · VITALITY</small><span class="health-meter"><i id="player-health-bar"></i></span></div>
+              <span class="hero-status hidden" id="player-poison" title="中毒 / Poison"></span>
+              <div class="mana-line"><span id="player-mana" class="mana-dots"></span><small id="player-mana-label">内力 1 / 1</small></div>
+              <div class="weapon-note hidden" id="player-weapon"></div>
+            </div>
+            <div class="hero-action"><button class="target-button" data-hero-target="player" type="button">持械出击 <small>HERO STRIKE</small></button></div>
+          </section>
+
+          <div class="player-controls">
+            <div class="player-deck"><span id="player-deck-count">24</span><small>你的牌库<br>YOUR DECK</small><span class="hand-count"><b id="player-hand-count">5</b><small>手牌<br>HAND</small></span></div>
+            <div class="hand-caption"><span>手中招式</span><small>点击或拖到战场 · CLICK OR DRAG TO PLAY</small></div>
+            <div class="control-actions">
+              <button id="sound-button" class="sound-button" type="button" aria-pressed="false" aria-label="静音">声音：开</button>
+              <button id="end-turn-button" class="end-turn-button" type="button"><span>收势</span><small>END TURN</small></button>
+            </div>
+          </div>
+          <div id="player-hand" class="hand" aria-label="你的手牌"></div>
+          <p id="action-hint" class="action-hint" aria-live="polite">点击一张牌打出；点击己方侠客，再选敌人出招。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="end-screen hidden" id="end-screen" aria-live="polite">
+      <div class="end-seal" id="end-seal">胜</div>
+      <p class="end-caption">江湖暂歇 <span>THE DUEL IS OVER</span></p>
+      <h2 id="end-title">此局，你胜了。</h2>
+      <p id="end-copy">山水依旧，侠路未尽。</p>
+      <p class="campaign-summary hidden" id="campaign-summary"></p>
+      <button id="restart-button" class="primary-button" type="button"><span>再会一局</span><small>PLAY ANOTHER DUEL</small></button>
+      <button id="end-menu-button" class="quiet-button" type="button">返回主菜单</button>
+    </section>
+
+    <aside class="tutorial-guide hidden" id="tutorial-guide" aria-live="polite">
+      <small id="tutorial-step-label">LESSON</small>
+      <h2 id="tutorial-step-title"></h2>
+      <p id="tutorial-step-text"></p>
+      <button id="skip-tutorial-button" type="button">跳过教学</button>
+    </aside>
+
+    <dialog id="campaign-reward-dialog" class="rules-dialog reward-dialog">
+      <form method="dialog">
+        <p class="title-kicker">闯关战利品 <span>CHOOSE ONE CARD</span></p>
+        <h2 id="reward-title">得胜后择一入队</h2>
+        <p id="reward-caption"></p>
+        <div class="reward-options" id="reward-options"></div>
+        <button class="quiet-button reward-later" id="reward-later-button" type="submit">稍后再选</button>
+      </form>
+    </dialog>
+
+    <dialog id="rules-dialog" class="rules-dialog">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="关闭" type="submit">×</button>
+        <p class="title-kicker">行走须知 <span>FIELD NOTES</span></p>
+        <h2>气机如何流转</h2>
+        <ul>
+          <li><b>内力</b>每回合上限加一、回满，并抽一张牌。侠客登场当回合不能出招，带有「疾风」则例外。</li>
+          <li><b>门派连招</b>连续打出同门牌，第二式费用减一；第三式触发门派小绝学，第四式回两点内力并抽牌。换门派或收势，连招归零。</li>
+          <li><b>三势归一</b>同回合打出攻、守、游，抽一张并得一点临时内力，每回合至多一次。</li>
+          <li><b>守山</b>在场时须先打守山侠客，并每回合最多替本体挡两点直接伤害。守势侠客首次受伤减一点。</li>
+          <li><b>毒</b>在受影响一方回合开始结算并递减；<b>封穴</b>使侠客下次回合不能出招。武器让主角攻击，耐久耗尽即碎。</li>
+          <li><b>门派绝学</b>同门连招三式后可从战场上方施展，不占手牌；每局两次，第二次需四点内力与四式连招。</li>
+          <li><b>对局模式</b>快速对局可选三套牌组与 AI 难度；教学关使用固定手牌；闯关要连胜五场，每胜一场选一张奖励牌。</li>
+          <li><b>AI 难度</b>简单会随机选合法出牌；普通按费用曲线应招；宗师会评估解场、连招、三势与斩杀。</li>
+          <li>牌库抽空后，疲劳伤害逐次增加。气血归零即告负。</li>
+        </ul>
+        <p class="rules-foot">剑宗 · 唐门 · 药王谷 · 中立 <small>FOUR TRADITIONS, ONE OPEN COURT</small></p>
+      </form>
+    </dialog>
+
+    <footer class="page-footer"><span>江湖对决：气机连招</span><span>纸上无声，招间有风 <small>A QUIET TABLE. A LOUDER DUEL.</small></span></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

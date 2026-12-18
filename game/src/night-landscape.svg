@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#081512"/>
+      <stop offset=".62" stop-color="#142720"/>
+      <stop offset="1" stop-color="#1b2b23"/>
+    </linearGradient>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop stop-color="#273b30"/>
+      <stop offset="1" stop-color="#17271f"/>
+    </linearGradient>
+    <radialGradient id="moon">
+      <stop stop-color="#e4d7a9" stop-opacity=".8"/>
+      <stop offset=".72" stop-color="#bda96e" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#bda96e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#9aab91" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#9aab91" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1120" cy="205" r="205" fill="url(#moon)"/>
+  <circle cx="1120" cy="205" r="91" fill="#c8bd91" fill-opacity=".09"/>
+  <path d="M0 500 145 427 230 455 370 320 470 404 620 270 740 390 866 320 1000 421 1150 289 1285 397 1406 315 1600 420V900H0Z" fill="url(#far)" opacity=".78"/>
+  <path d="m0 578 190-87 108 46 145-96 130 77 163-119 140 107 133-55 145 79 141-85 175 77v378H0Z" fill="#182920" opacity=".92"/>
+  <path d="M0 622c244-51 355 24 581-12s385-41 583 10 291-1 436-31v130H0Z" fill="url(#mist)"/>
+  <path d="M0 707c225-57 386-7 561-20s366-52 576-8 316 5 463-26v247H0Z" fill="#101e19" opacity=".86"/>
+  <g fill="none" stroke="#0a1712" stroke-linecap="round">
+    <path d="M71 900c22-174 8-350-38-516m39 268c-37-35-66-72-87-118m78 62c34-32 58-74 70-125m-77-11c-43-34-72-70-92-116m108 70c28-32 47-69 56-111" stroke-width="8"/>
+    <path d="M1530 900c-17-188 8-358 70-525m-60 292c-45-24-78-55-104-99m99 63c43-38 70-78 85-130m-91-22c-48-28-81-62-107-105m128 66c23-35 38-75 41-119" stroke-width="9"/>
+  </g>
+  <g fill="#20362a" opacity=".8">
+    <path d="M74 453c-91-10-118-40-155-78 68 17 111 19 155 43-50-47-72-91-85-140 52 46 82 79 99 128 9-74 27-118 58-159-5 72-15 119-42 170 46-33 94-47 145-48-51 38-96 57-156 63l-8 21Z"/>
+    <path d="M1528 402c-80-16-127-42-174-91 74 21 115 31 160 60-47-60-65-110-67-157 44 55 68 95 81 145 19-64 44-106 82-140-18 65-38 109-72 155 52-24 97-30 149-22-58 28-106 40-162 40Z"/>
+  </g>
+  <path d="M0 835c266-40 407-20 608-37 235-21 395-7 576 9s284 1 416-25v118H0Z" fill="#0b1713" opacity=".66"/>
+</svg>
